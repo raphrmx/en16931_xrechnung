@@ -20,10 +20,16 @@ const String _raw = 'https://raw.githubusercontent.com/itplr-kosit/'
 
 const String _directory = 'examples_from_kosit';
 
+/// The folder of the XRechnung release this package implements.
+///
+/// Since December 2026 the suite keeps one folder per major release side by
+/// side (`src/3/`, `src/4/`), so the release has to be named.
+const String _release = 'src/3/';
+
 /// The folders that hold documents meant to be valid.
 const List<String> _wanted = [
-  'src/test/business-cases/',
-  'src/test/technical-cases/',
+  '${_release}test/business-cases/',
+  '${_release}test/technical-cases/',
 ];
 
 Future<void> main() async {
@@ -38,7 +44,9 @@ Future<void> main() async {
 
     Directory(_directory).createSync(recursive: true);
     for (final path in paths) {
-      final name = path.split('/').sublist(3).join('_');
+      // test/business-cases/extension/x.xml becomes extension_x.xml.
+      final name =
+          path.substring(_release.length).split('/').sublist(2).join('_');
       File(
         '$_directory/$name',
       ).writeAsStringSync(await _text(client, '$_raw/$path'));
